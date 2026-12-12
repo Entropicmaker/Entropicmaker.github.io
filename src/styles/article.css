@@ -1,0 +1,230 @@
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+.breadcrumb li {
+  display: flex;
+  gap: 8px;
+}
+.article-header {
+  margin: 22px 0 28px;
+}
+.article-header h1 {
+  text-wrap: balance;
+  margin: 0 0 12px;
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.article-toc {
+  margin: 0 0 30px;
+  padding: 10px 0;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+}
+.article-toc summary {
+  cursor: pointer;
+  color: var(--link);
+}
+.read-percent {
+  display: none;
+  float: right;
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.toc {
+  max-height: 55vh;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.toc ol {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: block;
+  padding: 6px 4px;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.55;
+}
+.toc .depth-3 a {
+  padding-left: 16px;
+  color: var(--muted);
+}
+.toc a:hover,
+.toc .depth-3 a:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+.toc a:focus-visible {
+  outline-offset: -2px;
+}
+.article-content :is(h2, h3):target {
+  color: var(--link);
+}
+@media (min-width: 1100px) {
+  .article-shell.with-outline {
+    display: grid;
+    max-width: 1040px;
+    width: 90%;
+    grid-template-columns: minmax(0, 1fr) 236px;
+    column-gap: 54px;
+  }
+  .with-outline > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .with-outline .article-toc {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: start;
+    position: sticky;
+    top: 28px;
+    padding: 0 0 0 18px;
+    margin-top: 28px;
+    border: 0;
+    border-left: 1px solid var(--line);
+  }
+  .with-outline .toc {
+    max-height: calc(100vh - 120px);
+  }
+  .article-toc[open] .read-percent {
+    display: inline;
+  }
+  .toc a[aria-current] {
+    color: var(--link);
+    background: var(--tint);
+    box-shadow: inset 2px 0 var(--accent);
+  }
+}
+.article-content {
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.95;
+}
+.article-content > :first-child {
+  margin-top: 0;
+}
+.article-content h2 {
+  margin: 2em 0 0.6em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--line);
+  font-size: 23px;
+}
+.article-content h3 {
+  margin: 1.7em 0 0.5em;
+  font-size: 20px;
+}
+.article-content h4 {
+  margin: 1.5em 0 0.5em;
+  font-size: 18px;
+}
+.article-content ul,
+.article-content ol {
+  padding-left: 1.6em;
+}
+.article-content li {
+  margin-block: 0.3em;
+}
+.article-content blockquote {
+  margin: 1.4em 0;
+  padding: 4px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+}
+.article-content code:not(pre code) {
+  padding: 0.12em 0.3em;
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 0.9em;
+}
+.article-content pre {
+  max-width: 100%;
+  margin: 1.5em 0;
+  padding: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.article-content table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  overflow-x: auto;
+  font-size: 15px;
+}
+.article-content th,
+.article-content td {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  min-width: 90px;
+}
+.article-content th {
+  background: var(--tint);
+}
+.article-content figure {
+  margin-inline: 0;
+}
+.article-content figcaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+.article-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 6px;
+}
+.article-content hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 32px;
+  font-size: 13px;
+}
+.references {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.references h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+.references ol {
+  padding-left: 1.5em;
+}
+.article-return {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+@media (max-width: 740px) {
+  .article-content {
+    font-size: 16px;
+  }
+}

@@ -1,39 +1,26 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import { siteConfig } from '../../data/site';
+import { withBase } from '../../utils/site';
 ---
 
-<PageLayout title="关于我" description="是吗，为什么要对我说这个……">
-  <div class="about-grid">
-    <section class="about-card">
-      <h2>你好，我是{siteConfig.author}</h2>
-      <p>{siteConfig.about}</p>
-      <p>
-        我希望这里不是资料堆积处，而是一张能够反复返回、持续校正的知识地图。文章会优先说明问题背景、数据条件、方法选择与适用边界。
-      </p>
-    </section>
-    <section class="about-card">
-      <h2>写作原则</h2>
-      <ol class="principle-list">
-        <li>尽量给出可复现的步骤与关键参数。</li>
-        <li>区分事实、经验判断与尚未验证的假设。</li>
-        <li>为图片、数据和引用保留清晰来源。</li>
-        <li>在更新文章时记录实质性变化。</li>
-      </ol>
-    </section>
-    <section class="about-card">
-      <h2>关注方向</h2>
-      <p>
-        GIS
-        与空间分析、遥感数据处理、空间数据工程、地理可视化、GeoAI，以及它们背后的编程与算法基础。
-      </p>
-    </section>
-    <section class="about-card">
-      <h2>联系与使用</h2>
-      <p>
-        可通过 <a href={siteConfig.github} target="_blank" rel="me noopener">GitHub</a> 查看公开项目，也可以使用
-        <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a> 联系我。这里使用 GitHub 提供的公开隐私邮箱，不展示私人邮箱地址。
-      </p>
-    </section>
+<PageLayout title="关于我">
+  <div class="about-text">
+    <p>
+      我是 {siteConfig.shortName}，也用「{
+        siteConfig.author
+      }」这个名字。我在读地理，关注遥感、GIS、空间数据工程和 GeoAI
+    </p>
+    <p>
+      以前我把课程笔记和代码片段都放在 Obsidian
+      里。文件一多，连自己解决过的问题都找不到了。后来就搭了这个博客
+    </p>
+    <p>
+      我把<a href={withBase('/posts/#geography')}>遥感课件和术语表</a
+      >放在一起，读论文的方法单独记在<a href={withBase('/posts/#daily')}>阅读笔记</a>里
+    </p>
+    <p>
+      <a href={siteConfig.github} rel="me">GitHub</a> · <a href={withBase('/rss.xml')}>订阅 RSS</a>
+    </p>
   </div>
 </PageLayout>

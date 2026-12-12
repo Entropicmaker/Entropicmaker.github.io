@@ -22,7 +22,7 @@ export function getCategory(category: string) {
 }
 
 export function formatDate(date: Date) {
-  return new Intl.DateTimeFormat('zh-CN', {
+  return new Intl.DateTimeFormat('sv-SE', {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit'

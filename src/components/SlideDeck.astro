@@ -85,7 +85,14 @@ const thumbOf = (n: number) => withBase(`${dir}/thumb-${pad(n)}.webp`);
               data-index={index}
               aria-label={`跳到第 ${slide.n} 页：${slide.title}`}
             >
-              <img src={thumbOf(slide.n)} alt="" width="360" height="203" loading="lazy" decoding="async" />
+              <img
+                src={thumbOf(slide.n)}
+                alt=""
+                width="360"
+                height="203"
+                loading="lazy"
+                decoding="async"
+              />
               <span>{slide.n}</span>
             </button>
           </li>
@@ -95,7 +102,9 @@ const thumbOf = (n: number) => withBase(`${dir}/thumb-${pad(n)}.webp`);
   </div>
 
   <p class="deck-hint" data-deck-hint hidden>
-    点击幻灯片可查看原图；键盘 <kbd>←</kbd> <kbd>→</kbd> 翻页，<kbd>Home</kbd> <kbd>End</kbd> 跳转首尾。
+    点击课件看原图 · <kbd>←</kbd>
+    <kbd>→</kbd> 翻页 · <kbd>Home</kbd>
+    <kbd>End</kbd> 跳到首页或末页
   </p>
 </section>
 
@@ -118,7 +127,8 @@ const thumbOf = (n: number) => withBase(`${dir}/thumb-${pad(n)}.webp`);
 
   decks.forEach((root) => {
     const q = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector);
-    const qa = <T extends HTMLElement>(selector: string) => Array.from(root.querySelectorAll<T>(selector));
+    const qa = <T extends HTMLElement>(selector: string) =>
+      Array.from(root.querySelectorAll<T>(selector));
 
     const stage = q<HTMLElement>('[data-deck-stage]');
     const toolbar = q<HTMLElement>('[data-deck-toolbar]');

@@ -18,7 +18,7 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--surface-strong) 88%, var(--ocean-soft));
+  background: color-mix(in srgb, var(--surface-strong) 88%, var(--surface));
   color: var(--text);
   box-shadow: 0 3px 12px rgb(39 72 66 / 0.06);
   cursor: pointer;
@@ -28,8 +28,8 @@
 }
 
 .article-content .mermaid-control:hover:not(:disabled) {
-  border-color: var(--ocean);
-  color: var(--ocean);
+  border-color: var(--link);
+  color: var(--link);
 }
 
 .article-content .mermaid-control:disabled {
@@ -127,7 +127,7 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--surface-strong) 88%, var(--ocean-soft));
+  background: color-mix(in srgb, var(--surface-strong) 88%, var(--surface));
   color: var(--text);
   box-shadow: 0 3px 12px rgb(39 72 66 / 0.06);
   cursor: pointer;
@@ -143,8 +143,8 @@
 }
 
 .article-content .deck-btn:hover:not(:disabled) {
-  border-color: var(--ocean);
-  color: var(--ocean);
+  border-color: var(--link);
+  color: var(--link);
 }
 
 .article-content .deck-btn:disabled {
@@ -167,7 +167,7 @@
 }
 
 .article-content .deck-stage:focus-visible {
-  outline: 2px solid var(--ocean);
+  outline: 2px solid var(--link);
   outline-offset: 4px;
   border-radius: 16px;
 }
@@ -191,7 +191,7 @@
 }
 
 .article-content .deck-link:hover {
-  border-color: var(--ocean);
+  border-color: var(--link);
 }
 
 .article-content .deck-link img {
@@ -215,7 +215,7 @@
 .article-content .deck-fig-n {
   flex: none;
   min-width: 26px;
-  color: var(--ocean);
+  color: var(--link);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
@@ -277,12 +277,12 @@
 }
 
 .article-content .deck-thumb:hover {
-  border-color: var(--ocean);
+  border-color: var(--link);
 }
 
 .article-content .deck-thumb[aria-current='true'] {
-  border-color: var(--ocean);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ocean) 45%, transparent);
+  border-color: var(--link);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 45%, transparent);
 }
 
 .article-content .deck-thumb img {

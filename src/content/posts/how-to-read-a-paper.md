@@ -1,6 +1,6 @@
 ---
 title: How to Read a Paper
-description: 对 S. Keshav《How to Read a Paper》的阅读笔记，记录三遍阅读法、文献综述流程及个人判断。
+description: Keshav 的三遍阅读法，每一遍该看什么
 pubDate: 2026-07-29
 draft: false
 category: daily

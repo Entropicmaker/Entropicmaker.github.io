@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MermaidRenderer from '../../components/MermaidRenderer.astro';
+import '../../styles/article.css';
 import '../../styles/article-widgets.css';
 import {
   formatDate,
@@ -22,10 +23,16 @@ export async function getStaticPaths() {
 interface Props {
   post: CollectionEntry<'posts'>;
 }
-const { post } = Astro.props;
-const { Content, headings } = await render(post);
+const { post }: Props = Astro.props;
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const category = getCategory(post.data.category);
-const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
+const labels = remarkPluginFrontmatter.tocLabels as string[] | undefined;
+const tocHeadings = headings
+  .map((heading, index) => ({
+    ...heading,
+    text: labels?.length === headings.length ? labels[index] || heading.text : heading.text
+  }))
+  .filter((heading) => heading.depth >= 2 && heading.depth <= 3);
 const hasMermaid = /```mermaid(?:\s|$)/i.test(post.body ?? '');
 const returnHref = withBase(`/posts/#post-${getPostSlug(post)}`);
 ---
@@ -36,13 +43,14 @@ const returnHref = withBase(`/posts/#post-${getPostSlug(post)}`);
   image={post.data.cover}
   article
 >
-  <article class="shell article-shell">
+  <article class:list={['shell', 'article-shell', { 'with-outline': tocHeadings.length >= 4 }]}>
     <nav class="breadcrumb" aria-label="文章位置" data-pagefind-ignore>
       <ol>
         <li><a href={returnHref} data-return-link>返回文章目录</a></li>
         <li>
           <span aria-hidden="true">/</span><a href={withBase(`/posts/#${category.id}`)}
-            >{category.name}</a>
+            >{category.name}</a
+          >
         </li>
       </ol>
     </nav>
@@ -54,12 +62,14 @@ const returnHref = withBase(`/posts/#post-${getPostSlug(post)}`);
         <span>约 {getReadingTime(post)} 分钟</span>
         {post.data.series && <span>{post.data.series}</span>}
       </div>
-      <p class="article-description">{post.data.description}</p>
     </header>
     {
       tocHeadings.length > 0 && (
         <details class="article-toc" data-pagefind-ignore>
-          <summary>本文目录</summary>
+          <summary>
+            本文目录
+            <span class="read-percent" hidden />
+          </summary>
           <nav class="toc" aria-label="文章目录">
             <ol>
               {tocHeadings.map((heading) => (
@@ -109,6 +119,54 @@ const returnHref = withBase(`/posts/#post-${getPostSlug(post)}`);
 
 <script>
   import { getReturnDestination } from '../../utils/navigation';
+  const outline = document.querySelector<HTMLDetailsElement>('.with-outline .article-toc');
+  if (outline) {
+    const desktop = matchMedia('(min-width: 1100px)');
+    const setDefault = () => {
+      outline.open = desktop.matches;
+    };
+    setDefault();
+    desktop.addEventListener('change', setDefault);
+    outline.addEventListener('click', (event) => {
+      if (!desktop.matches && event.target instanceof HTMLAnchorElement) outline.open = false;
+    });
+
+    const percent = outline.querySelector<HTMLElement>('.read-percent')!;
+    const list = outline.querySelector<HTMLElement>('.toc')!;
+    const content = document.querySelector<HTMLElement>('.article-content')!;
+    const sections = Array.from(list.querySelectorAll('a'), (link) => ({
+      link,
+      heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+    })).reverse();
+    let current: HTMLAnchorElement | undefined;
+    const updateReadingPosition = () => {
+      if (!desktop.matches || !outline.open) return;
+      const rect = content.getBoundingClientRect();
+      const range = Math.max(1, rect.height - innerHeight);
+      const value = Math.round(100 * Math.min(1, Math.max(0, -rect.top / range)));
+      if (percent.textContent !== value + '%') percent.textContent = value + '%';
+      const readingLine = Math.min(innerHeight * 0.16, 136);
+      const active = sections.find(
+        ({ heading }) => heading && heading.getBoundingClientRect().top <= readingLine
+      )?.link;
+      if (active === current) return;
+      current?.removeAttribute('aria-current');
+      current = active;
+      if (!active) return;
+      active.setAttribute('aria-current', 'location');
+      const bounds = list.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.top < bounds.top || item.bottom > bounds.bottom) {
+        list.scrollTop += item.top - bounds.top - bounds.height / 3;
+      }
+    };
+    percent.hidden = false;
+    window.addEventListener('scroll', updateReadingPosition, { passive: true });
+    outline.addEventListener('toggle', updateReadingPosition);
+    new ResizeObserver(updateReadingPosition).observe(content);
+    window.addEventListener('resize', updateReadingPosition);
+  }
+
   const destination = getReturnDestination(window.location.href, import.meta.env.BASE_URL);
   if (destination) {
     document.querySelectorAll<HTMLAnchorElement>('[data-return-link]').forEach((link) => {

@@ -140,3 +140,26 @@ test('search return preserves the result page as well as the query', () => {
     label: '返回搜索结果'
   });
 });
+
+test('capture a single label for headings with inline math before KaTeX rendering', () => {
+  const node = heading(2, '5. ');
+  node.children.push({ type: 'inlineMath', value: 'V_{cmax}' });
+  const frontmatter = { title: '协议' };
+  remarkArticleHeadings()(
+    { type: 'root', children: [heading(1, '协议'), node] },
+    { data: { astro: { frontmatter } } }
+  );
+  assert.deepEqual(frontmatter.tocLabels, ['5. Vcmax']);
+});
+
+test('literal results show a relevant passage even if the first term is only in the title', async () => {
+  const { searchEntries } = await import('../src/utils/search.ts');
+  const item = {
+    title: '遥感课件',
+    description: '反射率与荧光',
+    text: '正文'.repeat(120) + '植被光谱',
+    url: '/notes/'
+  };
+  assert.match(searchEntries([item], '遥感 光谱')[0].excerpt, /植被光谱/);
+  assert.equal(searchEntries([item], '荧光')[0].excerpt, item.description);
+});

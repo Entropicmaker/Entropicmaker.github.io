@@ -1,23 +1,38 @@
 ---
-import { formatDate, getPostSlug, getPostUrl, type Post } from '../utils/posts';
+import { formatDate, getCategory, getPostSlug, getPostUrl, type Post } from '../utils/posts';
 import { withBase } from '../utils/site';
+import Icon from './Icon.astro';
 interface Props {
   posts: Post[];
+  showCategory?: boolean;
+  showDescription?: boolean;
 }
-const { posts } = Astro.props;
+const { posts, showCategory = false, showDescription = false } = Astro.props;
 ---
 
 <ul class="post-list">
   {
     posts.map((post) => {
-      const id = `post-${getPostSlug(post)}`;
-      const from = `${Astro.url.pathname}#${id}`;
+      const id = 'post-' + getPostSlug(post);
+      const from = Astro.url.pathname + '#' + id;
+      const category = getCategory(post.data.category);
       return (
         <li id={id}>
-          <a href={`${withBase(getPostUrl(post))}?from=${encodeURIComponent(from)}`}>
-            {post.data.title}
+          <a href={withBase(getPostUrl(post)) + '?from=' + encodeURIComponent(from)}>
+            <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+            <span class="post-title">
+              {post.data.title}
+              {showDescription && (
+                <span class="post-description">{post.data.description.replace(/[。.]+$/, '')}</span>
+              )}
+            </span>
+            {showCategory && (
+              <span class="post-category">
+                <Icon name={category.id} size={16} />
+                {category.id === 'geocomputing' ? '地理计算' : category.name}
+              </span>
+            )}
           </a>
-          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
         </li>
       );
     })

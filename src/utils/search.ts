@@ -21,13 +21,17 @@ export function searchEntries(entries: SearchEntry[], query: string) {
         (sum, term) => sum + (title.includes(term) ? 10 : description.includes(term) ? 4 : 1),
         0
       );
-      const match = text.indexOf(terms[0]);
-      const start = Math.max(0, match - 45);
-      const excerpt = entry.text.slice(start, start + 180);
+      const match = terms.map((term) => text.indexOf(term)).find((index) => index >= 0);
+      const start = Math.max(0, (match ?? 0) - 32);
+      const end = start + 96;
+      const excerpt =
+        match === undefined
+          ? entry.description
+          : `${start ? '…' : ''}${entry.text.slice(start, end)}${end < entry.text.length ? '…' : ''}`;
       return {
         ...entry,
         score,
-        excerpt: `${start ? '…' : ''}${excerpt}${start + 180 < entry.text.length ? '…' : ''}`
+        excerpt
       };
     })
     .filter((entry): entry is SearchEntry & { score: number; excerpt: string } => !!entry)

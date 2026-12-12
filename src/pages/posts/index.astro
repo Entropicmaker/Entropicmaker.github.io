@@ -7,9 +7,11 @@ import { getPublishedPosts } from '../../utils/posts';
 const posts = getPublishedPosts(await getCollection('posts'));
 ---
 
-<PageLayout title="文章" description={`共 ${posts.length} 篇，按主题整理。`}>
+<PageLayout wide title="全部文章">
+  <nav class="index-links" aria-label="浏览文章">
+    <span>共 {posts.length} 篇</span>
+    <a href={withBase('/archive/')}>按年份查看</a>
+    <a href={withBase('/tags/')}>按标签查看</a>
+  </nav>
   <ArticleIndex posts={posts} />
-  <p class="index-links">
-    <a href={withBase('/archive/')}>按时间浏览</a> · <a href={withBase('/tags/')}>标签索引</a>
-  </p>
 </PageLayout>

@@ -2,7 +2,7 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 ---
 
-<PageLayout title="搜索" description="搜索文章标题与正文。">
+<PageLayout title="搜索">
   <section class="search-panel" aria-label="站内搜索">
     <form class="search-form" id="search-form" role="search">
       <label class="sr-only" for="search-input">搜索关键词</label>
@@ -10,12 +10,12 @@ import PageLayout from '../../layouts/PageLayout.astro';
         id="search-input"
         name="q"
         type="search"
-        placeholder="例如：遥感、光合作用、论文阅读"
+        placeholder="搜索标题和正文"
         autocomplete="off"
       />
       <button class="button" type="submit">搜索</button>
     </form>
-    <p class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索。</p>
+    <p class="search-status" id="search-status" aria-live="polite">可以试试「遥感」或「Vcmax」</p>
     <div class="search-results" id="search-results"></div>
     <nav class="search-pagination" id="search-pagination" aria-label="搜索结果分页" hidden></nav>
   </section>
@@ -68,14 +68,15 @@ import PageLayout from '../../layouts/PageLayout.astro';
       pager.innerHTML = '';
     }
     if (!query.trim()) {
-      status.textContent = '输入关键词开始搜索。';
+      status.textContent = '可以试试「遥感」或「Vcmax」';
       return;
     }
     status.textContent = '正在搜索…';
     try {
       let results: { title: string; url: string; excerpt: string }[] = [];
       let pagination = { page: 1, totalPages: 1, total: 0 };
-      if (!/[\u3400-\u9fff]/.test(query)) {
+      // Keep punctuation in scientific terms and hyphenated names when matching.
+      if (/^[a-zA-Z0-9\s]+$/.test(query)) {
         try {
           const pagefind = await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`);
           const search = await pagefind.search(query);
@@ -104,11 +105,22 @@ import PageLayout from '../../layouts/PageLayout.astro';
         const matches = searchEntries(await indexPromise, query);
         const batch = paginateResults(matches, requestedPage);
         pagination = batch;
-        results = batch.items.map((result) => ({ ...result, excerpt: escapeHtml(result.excerpt) }));
+        const terms = query
+          .trim()
+          .split(/\s+/)
+          .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        const pattern = new RegExp('(' + terms.join('|') + ')', 'gi');
+        results = batch.items.map((result) => ({
+          ...result,
+          excerpt: result.excerpt
+            .split(pattern)
+            .map((part, i) => (i % 2 ? '<mark>' + escapeHtml(part) + '</mark>' : escapeHtml(part)))
+            .join('')
+        }));
       }
       if (request !== generation) return;
       history.replaceState(null, '', searchUrl(query, pagination.page));
-      status.textContent = `找到 ${pagination.total} 条结果。`;
+      status.textContent = `找到 ${pagination.total} 条结果`;
       if (pager && pagination.totalPages > 1) {
         pager.innerHTML = [
           pagination.page > 1
@@ -132,7 +144,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
         .join('');
     } catch {
       if (request !== generation) return;
-      status.textContent = '搜索暂时不可用，请稍后重试，或从文章目录查找。';
+      status.textContent = '搜索暂时不可用，请稍后重试，或从文章目录查找';
     }
   };
   form?.addEventListener('submit', (event) => {
@@ -146,4 +158,5 @@ import PageLayout from '../../layouts/PageLayout.astro';
   const initialPage = Number(params.get('page')) || 1;
   if (input) input.value = initial;
   if (initial) void runSearch(initial, initialPage);
+  else input?.focus();
 </script>

@@ -8,7 +8,7 @@ export function getReturnDestination(currentUrl: string, base = '/') {
     if (target.origin !== current.origin || !target.pathname.startsWith(base)) return undefined;
     const route = '/' + target.pathname.slice(base.length);
     const labels: Record<string, string> = {
-      '/': '返回首页目录',
+      '/': '返回首页',
       '/posts/': '返回文章目录',
       '/archive/': '返回归档',
       '/search/': '返回搜索结果',

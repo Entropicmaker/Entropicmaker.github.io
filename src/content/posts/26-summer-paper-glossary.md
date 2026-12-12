@@ -1,6 +1,6 @@
 ---
 title: 26暑期论文名词解释
-description: 按照基础光合机制、叶片资源与生化组分、冠层遥感观测、参数反演与模型扩展整理的论文名词解释。
+description: 植被遥感术语表，附 Vcmax 和 Vcmax25 的区别
 pubDate: 2026-09-02
 draft: false
 category: geography

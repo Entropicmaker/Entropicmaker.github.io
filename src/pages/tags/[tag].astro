@@ -18,7 +18,7 @@ interface Props {
 const { tag, posts } = Astro.props;
 ---
 
-<PageLayout title={`标签：${tag}`} description={`共 ${posts.length} 篇文章。`}>
+<PageLayout wide title={`标签：${tag}`} description={`共 ${posts.length} 篇文章`}>
   <PostList posts={posts} />
   <p class="index-links">
     <a href={withBase('/tags/')}>所有标签</a> · <a href={withBase('/posts/')}>文章目录</a>

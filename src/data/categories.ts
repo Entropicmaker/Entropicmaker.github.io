@@ -48,11 +48,11 @@ export const categories: Category[] = [
   },
   {
     id: 'daily',
-    name: '日常',
-    shortName: '日常',
+    name: '阅读笔记',
+    shortName: '阅读',
     index: '04',
-    description: '记录阅读、学习与生活中的片段，保留当时的想法和长期积累的轨迹。',
-    subcategories: ['阅读记录', '学习日志', '生活随笔', '建站日记']
+    description: '读书、读论文时记下的方法和问题',
+    subcategories: ['阅读记录', '研究方法']
   }
 ];
 

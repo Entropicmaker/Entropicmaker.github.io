@@ -1,18 +1,35 @@
 ---
 import { getCollection } from 'astro:content';
+import WindowScene from '../components/WindowScene.astro';
+import '../styles/home.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleIndex from '../components/ArticleIndex.astro';
+import PostList from '../components/PostList.astro';
+import Icon from '../components/Icon.astro';
 import { siteConfig } from '../data/site';
 import { getPublishedPosts } from '../utils/posts';
-const posts = getPublishedPosts(await getCollection('posts'));
+import { withBase } from '../utils/site';
+const recent = getPublishedPosts(await getCollection('posts')).slice(0, 6);
 ---
 
-<BaseLayout>
-  <div class="shell page-shell">
-    <header class="page-heading">
-      <h1>Linzii的<span class="title-accent">地理</span>小站</h1>
-      <p>{siteConfig.intro}。</p>
-    </header>
-    <ArticleIndex posts={posts} />
+<BaseLayout bodyClass="homepage">
+  <header class="masthead">
+    <WindowScene />
+    <div class="shell masthead-copy">
+      <h1><span>{siteConfig.shortName}</span> 的地理小站</h1>
+      <p>{siteConfig.intro}</p>
+      <div class="social">
+        <a href={siteConfig.github} rel="me"><Icon name="github" />GitHub</a>
+        <a href={withBase('/rss.xml')}><Icon name="rss" />RSS</a>
+      </div>
+    </div>
+  </header>
+  <div class="shell home">
+    <section aria-labelledby="recent">
+      <div class="section-heading">
+        <h2 class="prompt" id="recent">最新文章</h2>
+        <a href={withBase('/posts/')}>全部文章 <Icon name="arrow" size={16} /></a>
+      </div>
+      <PostList posts={recent} showCategory showDescription />
+    </section>
   </div>
 </BaseLayout>

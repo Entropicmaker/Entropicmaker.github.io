@@ -3,6 +3,6 @@ import PageLayout from '../layouts/PageLayout.astro';
 import { withBase } from '../utils/site';
 ---
 
-<PageLayout title="页面未找到" description="链接可能已经移动，或地址输入有误。" noindex>
+<PageLayout title="页面未找到" description="链接可能已经移动，或地址输入有误" noindex>
   <p><a href={withBase('/')}>返回首页</a> · <a href={withBase('/search/')}>搜索文章</a></p>
 </PageLayout>

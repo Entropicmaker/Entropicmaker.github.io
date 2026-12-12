@@ -1,0 +1,137 @@
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+.header-inner,
+.site-nav,
+.brand,
+.tools,
+.search-link {
+  display: flex;
+  align-items: center;
+}
+.header-inner {
+  min-height: 76px;
+  gap: 34px;
+}
+.header-inner a {
+  color: inherit;
+  text-decoration: none;
+}
+.brand {
+  font: bold 23px var(--mono);
+  letter-spacing: -1px;
+  gap: 10px;
+  margin-right: auto;
+}
+[data-theme='dark'] .brand img {
+  filter: hue-rotate(41deg) brightness(1.25);
+}
+.site-nav {
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  position: relative;
+  font-size: 15px;
+  line-height: 44px;
+  white-space: nowrap;
+}
+.site-nav a[aria-current] {
+  font-weight: 650;
+}
+.site-nav a:after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.16s;
+}
+.site-nav a[aria-current]:after,
+.site-nav a:hover:after {
+  transform: scaleX(1);
+}
+.tools {
+  gap: 16px;
+}
+.tools:before {
+  content: '';
+  height: 18px;
+  width: 1px;
+  background: var(--line);
+  margin-right: 8px;
+}
+.search-link {
+  gap: 6px;
+  font-size: 14px;
+  height: 44px;
+}
+.search-link kbd {
+  border: 1px solid var(--line);
+  padding: 0 5px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  margin-right: -11px;
+}
+#theme-toggle:hover,
+.header-inner .search-link:hover,
+.tools .search-link[aria-current] {
+  color: var(--link);
+}
+[data-theme='dark'] #theme-toggle svg:first-child,
+[data-theme='light'] #theme-toggle svg:last-child {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .header-inner,
+  .site-nav {
+    gap: 20px;
+  }
+  .search-link kbd {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding: 8px 0;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand img {
+    width: 25px;
+  }
+  .tools {
+    grid-area: 1/2;
+    gap: 12px;
+  }
+  .tools:before {
+    display: none;
+  }
+  .site-nav {
+    grid-column: 1/-1;
+    gap: 0 10px;
+    justify-content: space-between;
+  }
+  .site-nav a {
+    font-size: 14px;
+  }
+}

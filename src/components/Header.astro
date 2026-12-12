@@ -1,20 +1,27 @@
 ---
+import '../styles/header.css';
 import { navigation, siteConfig } from '../data/site';
 import { projects } from '../data/projects';
 import { withBase } from '../utils/site';
+import Icon from './Icon.astro';
 const currentPath = Astro.url.pathname;
 const visibleNavigation = navigation.filter(
   (item) => item.href !== '/projects/' || projects.length > 0
 );
 const isActive = (href: string) =>
-  currentPath.startsWith(withBase(href)) ||
-  (href === '/posts/' && currentPath.startsWith(withBase('/tags/')));
+  href === '/'
+    ? currentPath === withBase('/')
+    : currentPath.startsWith(withBase(href)) ||
+      (href === '/posts/' && currentPath.startsWith(withBase('/tags/')));
 ---
 
 <header class="site-header" data-pagefind-ignore>
   <div class="shell header-inner">
-    <a class="brand" href={withBase('/')} aria-label={`${siteConfig.name}首页`}>{siteConfig.name}</a
-    >
+    <a class="brand" href={withBase('/')} aria-label={siteConfig.name + '首页'}>
+      <img src={withBase('/terminal.svg')} width="29" height="29" alt="" />{
+        siteConfig.shortName.toLowerCase()
+      }
+    </a>
     <nav class="site-nav" aria-label="主导航">
       {
         visibleNavigation.map((item) => (
@@ -23,9 +30,53 @@ const isActive = (href: string) =>
           </a>
         ))
       }
-      <a href={withBase('/search/')} aria-current={isActive('/search/') ? 'page' : undefined}
-        >搜索</a
-      >
     </nav>
+    <div class="tools">
+      <a
+        class="search-link"
+        href={withBase('/search/')}
+        aria-label="搜索文章"
+        aria-keyshortcuts="/"
+        title="搜索文章 (/)"
+        aria-current={isActive('/search/') ? 'page' : undefined}
+      >
+        <Icon name="search" size={19} />
+        <span>搜索</span>
+        <kbd aria-hidden="true">/</kbd>
+      </a>
+      <button hidden id="theme-toggle" type="button" aria-label="深色模式" title="切换深浅色">
+        <Icon name="moon" size={20} /><Icon name="sun" size={20} />
+      </button>
+    </div>
   </div>
 </header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle')!;
+  const root = document.documentElement;
+  const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  toggle.hidden = false;
+  sync();
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    sync();
+    try {
+      localStorage.setItem('linzii-theme', root.dataset.theme);
+    } catch {}
+  });
+  document.addEventListener('keydown', (event) => {
+    if (
+      event.key !== '/' ||
+      event.metaKey ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.isComposing ||
+      (event.target instanceof HTMLElement &&
+        event.target.closest('input, textarea, select, [contenteditable]'))
+    )
+      return;
+    event.preventDefault();
+    const input = document.querySelector<HTMLInputElement>('#search-input');
+    if (input) input.focus();
+    else document.querySelector<HTMLAnchorElement>('.search-link')?.click();
+  });
+</script>
