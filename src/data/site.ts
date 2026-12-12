@@ -6,7 +6,7 @@ export const siteConfig = {
   author: '选择性失忆',
   email: '163517493+Entropicmaker@users.noreply.github.com',
   github: 'https://github.com/Entropicmaker',
-  intro: '我学地理，这里放遥感课件和论文笔记'
+  intro: '盼日夜细水长流'
 } as const;
 
 export const navigation = [
